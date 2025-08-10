@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Central City RP - Compre Coins</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>🎮 Central City RP</h1>
+      <p>O melhor servidor de roleplay no SAMP!</p>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="container">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+      <a href="login.html">Login</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Compre Coins e Destaque-se!</h2>
+      <p>Compre coins e tenha vantagens exclusivas: veículos VIP, casas, skins especiais e muito mais!</p>
+      <a href="login.html" class="btn">Comprar Agora</a>
+    </div>
+  </section>
+
+  <!-- Seção de Compra Personalizada -->
+<section class="personalizada">
+  <div class="container">
+    <h2>Compre a Quantidade que Quiser</h2>
+    <p>Escolha quantos coins deseja e receba exatamente o que precisa!</p>
+
+    <div class="card" style="max-width: 500px; margin: 30px auto; padding: 30px;">
+      <label for="coins">Quantos Coins você quer?</label>
+      <input type="number" id="coins" placeholder="Ex: 1000" min="100" value="1000" style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #00bfff; background: rgba(255,255,255,0.1); color: white;">
+
+      <p style="font-size: 1.2em; margin: 15px 0; color: #00bfff;">
+        <strong>Total: R$ <span id="valor-total">500.00</span></strong>
+      </p>
+
+      <label for="nick">Seu Nick no SAMP</label>
+      <input type="text" id="nick" placeholder="Seu nome no jogo" style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #00bfff; background: rgba(255,255,255,0.1); color: white;">
+
+      <label for="email">E-mail (opcional)</label>
+      <input type="email" id="email" placeholder="seu@email.com" style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #00bfff; background: rgba(255,255,255,0.1); color: white;">
+
+      <button class="btn" style="margin-top: 20px; width: 100%;" onclick="calcularEPagar()">
+        Comprar <span id="coins-qtd">1000</span> Coins
+      </button>
+    </div>
+  </div>
+</section>
+
+  <!-- Modal Pix Atualizado -->
+<div id="pix-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closePixModal()">&times;</span>
+    <h2>Pagamento via Pix</h2>
+    
+    <p><strong>Descrição:</strong> <span id="pix-plano">Carregando...</span></p>
+    <p><strong>Valor:</strong> R$ <span id="pix-valor">0,00</span></p>
+    <p><strong>Para:</strong> <code>centralcityrp@pix.com.br</code></p>
+
+    <hr style="border: 1px dashed #00bfff; margin: 15px 0;">
+
+    <p><strong>Nick no SAMP:</strong> <span id="pix-nick">-</span></p>
+    <p><strong>E-mail:</strong> <span id="pix-email">-</span></p>
+
+    <img src="imagens/pix-qr.png" alt="QR Code Pix" class="qr-code" />
+    
+    <button class="btn" onclick="copyPix()">📋 Copiar Chave Pix</button>
+    
+    <p style="margin-top: 15px; font-size: 0.9em; color: #ddd;">
+      Após o pagamento, entregaremos os <strong><span id="pix-coins">0</span> coins</strong> em até 10 minutos.
+    </p>
+  </div>
+</div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Central City RP. Todos os direitos reservados.</p>
+      <p>Site não oficial - Feito para venda de coins no SAMP.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+
+<script>
+// Atualiza valor ao digitar
+document.getElementById("coins").addEventListener("input", function () {
+  const coins = parseInt(this.value) || 0;
+  const valor = (coins * 0.5).toFixed(2);
+  document.getElementById("valor-total").textContent = valor;
+  document.querySelector("button.btn span").textContent = coins;
+});
+</script>
+
+</body>
+</html>
